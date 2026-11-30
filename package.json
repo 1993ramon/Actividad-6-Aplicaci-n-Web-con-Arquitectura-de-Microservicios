@@ -1,0 +1,10 @@
+{
+  "name": "biblioteca-microservicios",
+  "version": "1.0.0",
+  "description": "Actividad #6 - Aplicación web con arquitectura de microservicios",
+  "scripts": {
+    "instalar": "npm install && cd usuarios-service && npm install && cd ../libros-service && npm install && cd ../prestamos-service && npm install",
+    "iniciar": "concurrently -n USUARIOS,LIBROS,PRESTAMOS -c green,yellow,cyan \"npm start --prefix usuarios-service\" \"npm start --prefix libros-service\" \"npm start --prefix prestamos-service\""
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}

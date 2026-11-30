@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca · Microservicios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <div>
+        <h1>Biblioteca Digital</h1>
+        <p>Aplicación web con arquitectura de microservicios</p>
+      </div>
+    </div>
+    <!-- Indicadores de estado de cada microservicio -->
+    <div class="status">
+      <span class="chip" id="st-usuarios">Usuarios</span>
+      <span class="chip" id="st-libros">Libros</span>
+      <span class="chip" id="st-prestamos">Préstamos</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tarjetas de resumen -->
+    <section class="stats">
+      <div class="stat"><span id="total-usuarios">0</span><p>Usuarios registrados</p></div>
+      <div class="stat"><span id="total-disponibles">0</span><p>Libros disponibles</p></div>
+      <div class="stat"><span id="total-activos">0</span><p>Préstamos activos</p></div>
+    </section>
+
+    <!-- Pestañas: una por microservicio -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="usuarios">Usuarios</button>
+      <button class="tab" data-tab="libros">Libros</button>
+      <button class="tab" data-tab="prestamos">Préstamos</button>
+    </nav>
+
+    <!-- ===== Usuarios ===== -->
+    <section class="panel active" id="usuarios">
+      <form class="card form" id="form-usuario">
+        <h2>Registrar usuario</h2>
+        <label>Nombre completo<input name="nombre" required placeholder="Ej. Ana Pérez"></label>
+        <label>Cédula<input name="cedula" required maxlength="10" placeholder="0912345678"></label>
+        <label>Correo<input name="correo" type="email" required placeholder="ana@correo.com"></label>
+        <button type="submit">Guardar usuario</button>
+      </form>
+      <div class="card">
+        <h2>Usuarios registrados</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Nombre</th><th>Cédula</th><th>Correo</th></tr></thead>
+          <tbody id="tabla-usuarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Libros ===== -->
+    <section class="panel" id="libros">
+      <form class="card form" id="form-libro">
+        <h2>Registrar libro</h2>
+        <label>Título<input name="titulo" required placeholder="Ej. Cien años de soledad"></label>
+        <label>Autor<input name="autor" required placeholder="Ej. Gabriel García Márquez"></label>
+        <label>Año<input name="anio" type="number" min="1000" max="2100" placeholder="1967"></label>
+        <button type="submit">Guardar libro</button>
+      </form>
+      <div class="card">
+        <div class="card-head">
+          <h2>Catálogo de libros</h2>
+          <label class="switch"><input type="checkbox" id="solo-disponibles"> Solo disponibles</label>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Título</th><th>Autor</th><th>Año</th><th>Estado</th></tr></thead>
+          <tbody id="tabla-libros"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Préstamos ===== -->
+    <section class="panel" id="prestamos">
+      <form class="card form" id="form-prestamo">
+        <h2>Registrar préstamo</h2>
+        <label>Usuario<select name="usuario_id" id="sel-usuario" required></select></label>
+        <label>Libro disponible<select name="libro_id" id="sel-libro" required></select></label>
+        <button type="submit">Registrar préstamo</button>
+        <p class="hint">El servicio de Préstamos valida que el usuario exista y que el libro esté disponible.</p>
+      </form>
+      <div class="card">
+        <h2>Historial de préstamos</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Usuario</th><th>Libro</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="tabla-prestamos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
